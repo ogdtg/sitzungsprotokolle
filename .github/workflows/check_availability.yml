@@ -9,7 +9,7 @@ jobs:
     container: florenz2/pdf_scrape:latest_
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
     - name: Execute script 
       env:
         PUSHKEY: ${{ secrets.PUSHKEY }}
