@@ -196,9 +196,11 @@ get_gesch_dokumente <- function(hits, ns) {
       versions <- xml_find_all(dok_node, "gs:Version", ns)
       
       # Keep only the max version
+      if (length(versions) == 0) return(NULL)
       version_nrs <- as.integer(xml_attr(versions, "Nr"))
+      if (all(is.na(version_nrs))) return(NULL)
       ver <- versions[[which.max(version_nrs)]]
-      version_nr <- max(version_nrs)
+      version_nr <- max(version_nrs, na.rm = TRUE)
       
       renditions <- xml_find_all(ver, "gs:Rendition", ns)
       
@@ -480,8 +482,9 @@ get_sitzung_dokumente <- function(hits, ns) {
       if (length(versions) == 0) return(NULL)
       
       version_nrs  <- as.integer(xml_attr(versions, "Nr"))
+      if (all(is.na(version_nrs))) return(NULL)
       latest_version <- versions[[which.max(version_nrs)]]
-      version_nr   <- max(version_nrs)
+      version_nr   <- max(version_nrs, na.rm = TRUE)
       
       renditions <- xml_find_all(latest_version, "sz:Rendition", ns)
       
